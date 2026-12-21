@@ -16,9 +16,10 @@ no supervisado y bajo la metodología KDD.
 
 ## Pregunta de investigación
 
-¿Qué patrones de comportamiento anómalo pueden identificarse
-en las variables operacionales del compresor de aire del Metro
-de Oporto mediante técnicas de aprendizaje no supervisado?
+¿Qué patrones de comportamiento anómalo, si los hay, pueden
+identificarse en las variables operacionales del compresor de
+aire del Metro de Oporto mediante técnicas de aprendizaje
+no supervisado?
 
 ## Objetivo general
 

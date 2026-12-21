@@ -1,29 +1,79 @@
+% Informe Fase 1 - MCDI504. Compilar con XeLaTeX (dos veces, para el índice).
+% Requiere logo_unab.png, corriente.png y spearman.png en la misma carpeta.
 \documentclass[11pt,letterpaper]{article}
-\usepackage{fontspec,graphicx,tabularx,array,booktabs,fancyhdr,xcolor,hyperref}
-\setmainfont{Arial}
-\usepackage[left=1.8cm,right=1.48cm,top=1.94cm,bottom=2.36cm,headheight=15pt]{geometry}
-\definecolor{navy}{HTML}{152E4B}
-\hypersetup{hidelinks}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small MCDI504 / Machine Learning I}\fancyhead[R]{\small UNAB / Grupo 8}\fancyfoot[L]{\small MetroPT-3 / Fase 1}\fancyfoot[R]{\thepage}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{TeX Gyre Heros}}
+\usepackage[left=2.5cm,right=2.5cm,top=2.2cm,bottom=2.3cm,footskip=1.0cm]{geometry}
+\usepackage{array,enumitem,graphicx,xcolor,titlesec,fancyhdr,hyperref,booktabs,tabularx,microtype,tikz}
+\usetikzlibrary{positioning,arrows.meta,babel}
+\graphicspath{{./}{../figures/}}
+\definecolor{negro}{RGB}{0,0,0}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{grisclaro}{RGB}{150,150,150}
+\hypersetup{colorlinks=true, linkcolor=negro, urlcolor=negro, citecolor=negro}
+\titleformat{\section}{\normalsize\bfseries\color{negro}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.25em}
+\newcommand{\secun}[1]{\phantomsection\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subt}[1]{\par\medskip{\bfseries\color{negro}#1}\par}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{gris}MCDI504 - Machine Learning I}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0em}{0pt}}
+\renewcommand{\tableofcontents}{\@starttoc{toc}}
+\makeatother
+\newcommand{\proyTitulo}{Detección de anomalías en compresores de aire mediante aprendizaje no supervisado}
+\newcommand{\proyIntegrantes}{Alexander Sepúlveda Ormazábal (Grupo 8)}
+\newcommand{\proyDataset}{MetroPT-3 (UCI Machine Learning Repository)}
+\newcommand{\proyDocente}{David Ruete}
+\newcommand{\proyFecha}{21/12/2026}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
 \setlength{\emergencystretch}{4em}
-\renewcommand{\contentsname}{Índice}
-\newcommand{\secun}[1]{\phantomsection\section*{\large\color{navy}#1}\addcontentsline{toc}{section}{#1}}
-\newcommand{\subt}[1]{\par\medskip{\color{navy}\bfseries #1}\par}
-\begin{document}\raggedright
-\begin{titlepage}\centering\includegraphics[width=3.5cm]{logo_unab.png}\par
-Magíster en Ciencia de Datos e Inteligencia Artificial\par MCDI504 • Machine Learning I\par\vfill
-Avance del proyecto — Fase 1\par Definición y orientación de la situación\par\bigskip
-{\LARGE\bfseries\color{navy}Detección de anomalías en compresores de aire mediante aprendizaje no supervisado}\par\vfill
-Evaluación sumativa 1 • Grupo 8\par Alexander Sepúlveda Ormazábal\par Profesor David Ruete\par 21 de diciembre de 2026
-\end{titlepage}
-\phantomsection\addcontentsline{toc}{section}{I. Portada e índice}\tableofcontents
+\linespread{1.15}
+
+\begin{document}
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.2cm}
+\includegraphics[height=3.4cm]{logo_unab.png}\\[0.9cm]
+{\footnotesize\color{gris}\MakeUppercase{Magíster en Ciencia de Datos e Inteligencia Artificial}}\\[0.15cm]
+{\footnotesize\color{grisclaro}MCDI504: Machine Learning I}\\[1.3cm]
+{\Large\bfseries\color{negro} Avance del Proyecto -- Fase 1}\\[0.45cm]
+{\large\color{negro} Definición y orientación de la situación}\\[0.3cm]
+{\large\color{negro} Evaluación Sumativa 1}\\[0.6cm]
+{\small\itshape\color{gris} Informe del avance \textperiodcentered\ Semana 1}
+\end{center}
+\vspace{1.0cm}
+\begin{flushleft}
+\setlength{\extrarowheight}{4pt}
+\begin{tabular}{@{}>{\bfseries\color{negro}}l >{\raggedright\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{11.3cm}@{}}
+Título del proyecto: & \proyTitulo \\
+Integrantes:         & \proyIntegrantes \\
+Dataset:             & \proyDataset \\
+Repositorio:         & \url{https://github.com/alexander-seor/mcdi504-metropt3} \\
+Docente:             & \proyDocente \\
+Fecha:               & \proyFecha \\
+\end{tabular}
+\end{flushleft}
 
 \clearpage
-\secun{II. Introducción y contextualización}
+\pagenumbering{arabic}
+{\large\bfseries Índice}\par\vspace{0.6em}
+{\linespread{1.3}\selectfont\setlength{\parskip}{0pt}
+\tableofcontents}
+
+\raggedright
+\clearpage
+\secun{I. Introducción y contextualización}
 Una lectura de 5,8 A puede ser habitual en un estado del compresor y poco frecuente en otro. En los registros de MetroPT-3, ese valor se encuentra dentro del 50 \% central de las mediciones cuando COMP vale 0 y supera el tercer cuartil cuando vale 1. Esta diferencia plantea un problema para el mantenimiento. ¿Con qué condiciones de operación conviene comparar una lectura antes de considerarla anómala?\par
-La unidad de producción de aire de un tren del Metro de Oporto registra presiones, temperatura del aceite, corriente del motor y señales de control. El proyecto MetroPT documenta el empleo de estas mediciones en el estudio del mantenimiento predictivo ferroviario (Veloso et al., 2022). Para este análisis se utiliza la versión MetroPT-3 publicada en el repositorio de la Universidad de California en Irvine (Davari et al., 2021).\par
-\secun{III. Definición de la problemática y objetivos del proyecto}
+La unidad de producción de aire de un tren del Metro de Oporto registra presiones, temperatura del aceite, corriente del motor y señales de control. El proyecto MetroPT documenta el empleo de estas mediciones en el estudio del mantenimiento predictivo ferroviario (Veloso et al., 2022). El objetivo es identificar posibles desviaciones al estudiar conjuntamente las mediciones de los sensores. Se utiliza la versión MetroPT-3 publicada en el repositorio de la Universidad de California en Irvine (Davari et al., 2021).\par
+\secun{II. Definición de la problemática y objetivos del proyecto}
 Una variación puede coincidir con un cambio de régimen del equipo o con una interrupción del registro. El problema consiste en distinguir las variaciones habituales de las desviaciones que ameritan revisión. Una anomalía se entiende aquí como un comportamiento atípico respecto de condiciones comparables. Confirmar una falla requiere evidencia adicional.\par
 \subt{Pregunta de investigación}
 ¿Qué patrones de comportamiento anómalo, si los hay, pueden identificarse en las variables operacionales del compresor de aire del Metro de Oporto mediante técnicas de aprendizaje no supervisado?\par
@@ -34,7 +84,7 @@ Identificar patrones de comportamiento anómalo en las variables operacionales d
 2. Identificar relaciones entre las variables de los sensores que permitan distinguir patrones de funcionamiento.\par
 3. Detectar comportamientos anómalos mediante técnicas de aprendizaje no supervisado que puedan aportar información para el mantenimiento predictivo.\par
 \clearpage
-\secun{IV. Clasificación del tipo de aprendizaje}
+\secun{III. Clasificación del tipo de aprendizaje}
 \subt{Datos disponibles y alcance}
 Cada fila representa una lectura temporal de siete señales analógicas y ocho digitales. El archivo incluye, además, una marca de tiempo y un índice de registro. Las 15 señales forman una serie temporal multivariada. El detalle de las mediciones y su continuidad se presenta en el anexo A.\par
 La Fase 1 aborda los dos primeros objetivos mediante la caracterización de las señales, la comparación de la corriente por estado de admisión y el análisis de asociaciones. El tercer objetivo orienta la elección metodológica. En este avance no se entrena un modelo ni se asignan anomalías a las observaciones.\par
@@ -46,37 +96,52 @@ La ficha técnica indica que la señal de admisión puede estar activa con el co
 Los reportes de fallas se encuentran separados de las lecturas. Para convertirlos en etiquetas habría que definir el evento de interés, el intervalo afectado y el tratamiento de los periodos sin confirmación. La ausencia de un reporte tampoco demuestra que todas las lecturas de ese periodo correspondan a un equipo sano.\par
 La selección del enfoque se sustenta, por tanto, en la combinación de la pregunta analítica y la forma en que se encuentra documentada la operación. Los reportes podrían aportar evidencia independiente al interpretar un episodio de interés.\par
 \clearpage
-\secun{V. Relación entre Machine Learning y metodología KDD}
+\secun{IV. Relación entre Machine Learning y metodología KDD}
 El descubrimiento de conocimiento en bases de datos (KDD) organiza el paso desde los registros de sensores hasta una interpretación relevante para el mantenimiento. El aprendizaje automático interviene en el modelamiento. La selección y preparación de los datos condicionan qué regularidades podría reconocer un algoritmo (Ruete, 2026b, pp. 4–6).\par
 \subt{Figura 1. Flujo KDD aplicado al compresor}
-\noindent\colorbox{navy!7}{\parbox{0.97\linewidth}{\textbf{1. Selección}\quad Separar las 15 señales del índice y conservar la fecha para ordenar las mediciones que podría recibir el modelo.}}\par
-\centerline{$\downarrow$}
-\noindent\colorbox{navy!7}{\parbox{0.97\linewidth}{\textbf{2. Preprocesamiento}\quad Revisar datos ausentes, tiempos repetidos e intervalos irregulares para evitar que los vacíos se confundan con cambios físicos.}}\par
-\centerline{$\downarrow$}
-\noindent\colorbox{navy!7}{\parbox{0.97\linewidth}{\textbf{3. Transformación}\quad Interpretar las fechas y distinguir estados de magnitudes físicas. Evaluar el escalado según el método elegido.}}\par
-\centerline{$\downarrow$}
-\noindent\colorbox{navy!7}{\parbox{0.97\linewidth}{\textbf{4. Modelamiento}\quad Plantear cómo reconocer patrones habituales y desviaciones sin etiquetas. En esta fase se justifica el enfoque.}}\par
-\centerline{$\downarrow$}
-\noindent\colorbox{navy!7}{\parbox{0.97\linewidth}{\textbf{5. Interpretación}\quad Examinar una eventual desviación en su contexto operacional y contrastarla con los eventos documentados.}}\par
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.42cm,
+  etapa/.style={draw=black!70, rounded corners=3pt, fill=black!6, minimum width=3.6cm, minimum height=1.05cm, align=center, font=\small\bfseries},
+  ml/.style={etapa, fill=black!22, line width=1.1pt},
+  extremo/.style={draw=black!60, rounded corners=8pt, fill=white, dashed, minimum width=3.6cm, minimum height=0.9cm, align=center, font=\small\itshape},
+  desc/.style={text width=9.2cm, align=left, font=\footnotesize, anchor=west},
+  flecha/.style={-{Stealth[length=2.4mm]}, line width=0.8pt, black!75}]
+\node[extremo] (d) {Datos originales\\MetroPT-3};
+\node[etapa, below=of d] (s1) {1. Selección};
+\node[etapa, below=of s1] (s2) {2. Preprocesamiento};
+\node[etapa, below=of s2] (s3) {3. Transformación};
+\node[ml, below=of s3] (s4) {4. Modelamiento\\[-1pt]{\normalfont\scriptsize Machine Learning}};
+\node[etapa, below=of s4] (s5) {5. Interpretación};
+\node[extremo, below=of s5] (c) {Conocimiento sobre el\\comportamiento operacional};
+\foreach \x/\y in {d/s1,s1/s2,s2/s3,s3/s4,s4/s5,s5/c} \draw[flecha] (\x) -- (\y);
+\draw[flecha, dashed, black!55] (s5.west) -- ++(-0.7,0) |- node[pos=0.25, left, font=\scriptsize\itshape, align=right]{Revisión de\\variables} (s1.west);
+\node[desc] at ([xshift=0.5cm]s1.east) {Separar las 15 señales del índice y conservar la fecha para ordenar las mediciones.};
+\node[desc] at ([xshift=0.5cm]s2.east) {Revisar ausentes, tiempos repetidos e intervalos irregulares para no confundir vacíos de registro con cambios físicos.};
+\node[desc] at ([xshift=0.5cm]s3.east) {Interpretar las fechas y distinguir estados de magnitudes físicas. Evaluar el escalado según el método elegido.};
+\node[desc] at ([xshift=0.5cm]s4.east) {Reconocer patrones habituales y desviaciones sin etiquetas. En esta fase solo se justifica el enfoque.};
+\node[desc] at ([xshift=0.5cm]s5.east) {Examinar cada desviación en su contexto operacional y contrastarla con los eventos documentados.};
+\end{tikzpicture}
+\end{center}
 {\small\itshape Nota. Elaboración propia a partir de Ruete (2026b, pp. 4–6) y de la inspección de MetroPT-3.\par}
 \subt{Decisiones que condicionan la interpretación}
 El análisis de continuidad muestra por qué importa la secuencia anterior. Una diferencia entre dos presiones consecutivas tiene un significado distinto si las lecturas están separadas por segundos o por dos días. Por ello se conserva la fecha y se informa la discontinuidad antes de considerar cualquier cambio entre filas.\par
 También se mantienen las unidades originales. Los amperios permiten comparar las lecturas con los estados documentados del motor. La necesidad de reescalar las variables dependerá de cómo el método seleccionado utilice sus magnitudes.\par
 Si una desviación coincidiera con un cambio habitual de régimen, correspondería revisar cómo se seleccionaron las condiciones de referencia. Esta revisión vincula la interpretación con la selección de los datos.\par
 \clearpage
-\secun{VI. Notebook F1\_Definición.ipynb}
+\secun{V. Notebook F1\_Definición.ipynb}
 El notebook presenta la pregunta, los objetivos y el flujo KDD antes de examinar las mediciones. Las siete celdas de código permiten reconstruir el análisis desde el archivo original. Cada resultado se interpreta en relación con la pregunta del proyecto.\par
 \subt{Lectura y estructura de los datos}
 Se carga el CSV con pandas y se interpreta timestamp como fecha y hora. La inspección inicial distingue 17 columnas. La primera aumenta de diez en diez en todo el archivo y se excluye del conjunto de señales. Las otras columnas se contrastan con la descripción del equipo para distinguir las magnitudes físicas de los estados digitales (anexo A).\par
 \subt{Continuidad de las observaciones}
 La revisión separa dos problemas distintos. El recuento de nulos comprueba si faltan datos dentro de las filas disponibles. La diferencia entre fechas consecutivas permite reconocer periodos sin filas. Aunque no se encontraron valores nulos, existe un intervalo superior a dos días. Se conservó sin imputación porque el archivo no indica cómo operó el equipo durante ese lapso.\par
 \subt{Distribución de la corriente}
-La corriente media fue de 2,0502 A y la mediana de 0,045 A. Esta diferencia motivó una comparación por estado de admisión. Se agruparon los registros según COMP y se calcularon cuartiles, medianas y extremos. El diagrama de caja del anexo B resume la dispersión de ambos grupos. La opción de ocultar los puntos exteriores a los bigotes solo afecta la representación gráfica (Matplotlib Development Team, s. f.).\par
+La corriente media fue de 2,0502 A y la mediana de 0,045 A. Esta diferencia motivó una comparación según los valores de la señal de la válvula de admisión (COMP). Se agruparon los registros según COMP y se calcularon cuartiles, medianas y extremos. El diagrama de caja del anexo B resume la dispersión de ambos grupos. La opción de ocultar los puntos exteriores a los bigotes solo afecta la representación gráfica (Matplotlib Development Team, s. f.).\par
 \subt{Relaciones entre señales}
 Para examinar asociaciones monotónicas se calculó la matriz de Spearman entre las siete señales analógicas con el método corr de pandas (pandas development team, s. f.). Los coeficientes resumen la asociación entre los rangos de las mediciones simultáneas. No se evaluaron retardos ni relaciones causales.\par
-El anexo C muestra la elevada asociación de TP3 con Reservoirs. En cambio, las asociaciones de la corriente con la temperatura del aceite y las presiones son menores. Esta comparación ayuda a seleccionar preguntas sobre el funcionamiento del equipo, pero aún no permite identificar episodios de falla.\par
+En el anexo C, el coeficiente entre TP3 y Reservoirs alcanza 1,00 al redondear a dos decimales. La corriente presenta coeficientes de 0,49 con la temperatura del aceite y de 0,45 con TP3. Esta comparación ayuda a seleccionar preguntas sobre el funcionamiento del equipo, pero aún no permite identificar episodios de falla.\par
 \clearpage
-\secun{VII. Comparación de enfoques}
+\secun{VI. Comparación de enfoques}
 La elección depende de la información disponible para aprender y del resultado que se pretende obtener. La tabla aplica los tres enfoques a la misma unidad de producción de aire (Ruete, 2026a, pp. 6–10).\par
 \subt{Tabla 1. Alternativas de aprendizaje para el compresor}
 {\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.166\linewidth}>{\raggedright\arraybackslash}p{0.258\linewidth}>{\raggedright\arraybackslash}p{0.268\linewidth}>{\raggedright\arraybackslash}p{0.239\linewidth}@{}}\toprule
@@ -91,7 +156,7 @@ El aprendizaje supervisado sería pertinente si se buscara predecir un evento de
 El aprendizaje por refuerzo sería útil para evaluar decisiones sucesivas de mantenimiento. El registro contiene estados del equipo, pero carece de una secuencia documentada de decisiones de inspección, sus consecuencias y una recompensa asociada. Por tanto, no permite evaluar directamente esa política.\par
 El enfoque no supervisado permite formular la búsqueda de comportamientos atípicos con las mediciones disponibles. Su principal limitación es que una situación poco frecuente puede corresponder a una operación legítima, como un arranque. La valoración técnica de un evento exigiría revisar su contexto.\par
 \clearpage
-\secun{VIII. Documentación del proceso}
+\secun{VII. Documentación del proceso}
 El repositorio organiza el código en notebooks y conserva el archivo original fuera del control de versiones. El README documenta la descarga y la preparación del entorno. La secuencia de cambios permite relacionar las decisiones metodológicas con las salidas que las sustentan.\par
 \subt{Tabla 2. Registro de decisiones y evidencia}
 {\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.197\linewidth}>{\raggedright\arraybackslash}p{0.457\linewidth}>{\raggedright\arraybackslash}p{0.295\linewidth}@{}}\toprule
@@ -99,22 +164,22 @@ Revisión & Decisión y fundamento & Evidencia\\\midrule
 Estructura inicial & Separar el índice de las mediciones y conservar la fecha para examinar la continuidad. & Secciones 6.1 y 6.2 del notebook. Anexo A.\\
 Corriente global & Comparar la distribución por COMP tras observar la diferencia entre media y mediana. & Secciones 7 y 7.1. Anexo B.\\
 Relaciones físicas & Ampliar el análisis con Spearman para estudiar las siete señales analógicas en conjunto. & Sección 7.2. Anexo C.\\
-Revisión del alcance & Mantener ambas presiones. Su alta asociación no determina si aportan información equivalente ante una desviación. & Secciones 7.2 y 9. Anexo C.\\
+Revisión del alcance & Mantener ambas presiones. Su alta asociación no determina si aportan información equivalente ante una desviación. & Sección 7.2. Anexo C.\\
 \bottomrule\end{tabular}\par}
 {\small\itshape Nota. La numeración de la última columna corresponde a los apartados del notebook.\par}
 \subt{Reproducción del análisis}
-El proyecto se encuentra en github.com/alexander-seor/mcdi504-metropt3. El entorno utilizado corresponde a Python 3.11.9. Las versiones de las dependencias se registran en requirements.txt.\par
+El proyecto se encuentra en \url{https://github.com/alexander-seor/mcdi504-metropt3}. El entorno utilizado corresponde a Python 3.11.9. Las versiones de las dependencias se registran en requirements.txt.\par
 1. Preparar el entorno virtual e instalar las dependencias según el README. Descargar MetroPT-3 desde el enlace de Davari et al. (2021) y descomprimir el archivo MetroPT3(AirCompressor).csv en data/raw/.\par
 2. Abrir notebooks/F1\_Definición.ipynb, seleccionar el entorno virtual del proyecto y ejecutar las celdas en orden desde la raíz del repositorio o desde notebooks/.\par
 3. Verificar el total de filas, los dos grupos de COMP y la matriz de siete señales. Los anexos A, B y C permiten contrastar estas salidas con los resultados del informe.\par
 \clearpage
-\secun{IX. Conclusiones}
+\secun{VIII. Conclusiones}
 La pregunta inicial surgió de una dificultad concreta. Una misma lectura de corriente adquiere significados distintos según el estado de la válvula de admisión. En el archivo analizado, la mediana alcanza 5,8275 A cuando COMP vale 0 y 0,0425 A cuando vale 1. Por ello, la interpretación de una desviación requiere considerar las condiciones de operación con las que se compara.\par
 La inspección temporal reveló otra limitación. El archivo no contiene valores nulos, pero entre dos registros consecutivos transcurren más de dos días. Conservar la referencia temporal permite reconocer este vacío y evita interpretar ese tramo como una secuencia continua de mediciones.\par
 El análisis de relaciones mostró que las presiones del panel neumático y de los depósitos varían de manera muy similar. Dado que proceden de puntos distintos del circuito, aún queda por establecer si sus diferencias contienen información útil para el mantenimiento.\par
 El enfoque no supervisado resulta pertinente para estudiar desviaciones sin asignar una etiqueta de falla a cada lectura. El flujo KDD permitió delimitar las variables de interés, reconocer restricciones de calidad y establecer qué evidencia se necesitaría para interpretar una eventual señal de alerta.\par
 La Fase 1 deja abierta la identificación de patrones anómalos. Para valorar su utilidad industrial habría que distinguir las variaciones propias del régimen de trabajo de aquellas que coincidan con incidentes documentados.\par
-\secun{X. Referencias}
+\secun{IX. Referencias}
 {\hangindent=1.27cm Davari, N., Veloso, B., Ribeiro, R., \& Gama, J. (2021). \textit{MetroPT-3 dataset} [Conjunto de datos]. UCI Machine Learning Repository. \url{https://doi.org/10.24432/C5VW3R}\par}
 {\hangindent=1.27cm Matplotlib Development Team. (s. f.). \textit{matplotlib.axes.Axes.boxplot}. Matplotlib. \url{https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.boxplot.html}\par}
 {\hangindent=1.27cm pandas development team. (s. f.). \textit{pandas.DataFrame.corr}. pandas. \url{https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html}\par}
@@ -122,7 +187,7 @@ La Fase 1 deja abierta la identificación de patrones anómalos. Para valorar su
 {\hangindent=1.27cm Ruete, D. (2026b). \textit{Relación entre ML y metodología KDD} [Apunte de clase]. Universidad Andrés Bello.\par}
 {\hangindent=1.27cm Veloso, B., Ribeiro, R. P., Gama, J., \& Pereira, P. M. (2022). The MetroPT dataset for predictive maintenance. \textit{Scientific Data, 9}, artículo 764. \url{https://doi.org/10.1038/s41597-022-01877-3}\par}
 \clearpage
-\secun{XI. Anexos}
+\secun{X. Anexos}
 \subt{Anexo A. Estructura y continuidad de MetroPT-3}
 La tabla resume las comprobaciones efectuadas antes del análisis descriptivo. El número de filas coincide con el publicado en la ficha de MetroPT-3 del repositorio UCI (Davari et al., 2021).\par
 \subt{Tabla A1. Inspección del archivo y de la secuencia temporal}
@@ -134,7 +199,7 @@ Variables analógicas & TP2, TP3, H1, DV\_pressure, Reservoirs, Oil\_temperature
 Señales digitales & COMP, DV\_eletric, Towers, MPG, LPS, Pressure\_switch, Oil\_level y Caudal\_impulses\\
 Otras columnas & Índice de registro y timestamp\\
 Valores nulos & 0\\
-Fechas y horas repetidas & 0\\
+Marcas de tiempo repetidas & 0\\
 Intervalo más frecuente & 10 segundos en 1.337.521 pares consecutivos\\
 Mayor intervalo & 2 días, 1 minuto y 58 segundos\\
 Inicio y término del intervalo & 25/04/2020 01:10:51 a 27/04/2020 01:12:49\\
